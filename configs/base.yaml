@@ -1,0 +1,20 @@
+# Shared protocol. E1/E2 choose the training recipe on validation data;
+# after that it is frozen for E3-E7.
+classes: [glioma, meningioma, pituitary, no_tumor]
+seeds: [0, 1, 2, 3, 4]
+
+data:
+  root: data
+  image_size: 224
+  seg_image_size: 256
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+# Starting values, not final: revisited in E1/E2.
+train:
+  batch_size: 32
+  epochs: 30
+  optimizer: adamw
+  lr: 1.0e-4
+  weight_decay: 0.05
+  warmup_epochs: 2

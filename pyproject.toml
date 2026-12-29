@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "btmri"
+version = "0.1.0"
+description = "Robust brain tumor MRI analysis: cross-dataset classification and segmentation"
+requires-python = ">=3.10"
+# Loose bounds on purpose: Colab and Kaggle ship their own torch build.
+dependencies = [
+  "torch>=2.2",
+  "torchvision",
+  "timm>=1.0",
+  "segmentation-models-pytorch>=0.4",
+  "numpy",
+  "pandas",
+  "scikit-learn",
+  "scipy",
+  "pyyaml",
+  "pillow",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

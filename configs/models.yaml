@@ -1,0 +1,10 @@
+# The seven classifiers of the E3 benchmark.
+# ImageNet-1k weights wherever timm has them. MLP-Mixer only exists with
+# ImageNet-21k pretraining, which must be stated as a limitation in the report.
+baseline_cnn:    {family: baseline,    timm: null}
+resnet50:        {family: cnn,         timm: resnet50.a1_in1k}
+efficientnet_b0: {family: cnn,         timm: efficientnet_b0.ra_in1k}
+vit_b16:         {family: transformer, timm: vit_base_patch16_224.augreg_in1k}
+swin_t:          {family: transformer, timm: swin_tiny_patch4_window7_224.ms_in1k}
+coatnet_0:       {family: hybrid,      timm: coatnet_0_rw_224.sw_in1k}
+mixer_b16:       {family: mlp,         timm: mixer_b16_224.goog_in21k_ft_in1k}
