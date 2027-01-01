@@ -1,0 +1,3 @@
+model,params_m,gflops,latency_ms,device
+unet,32.521105,10.63256064,16.71122900006594,mps
+segformer,24.722369,5.53385984,16.13964599891915,mps

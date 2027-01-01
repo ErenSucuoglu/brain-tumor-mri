@@ -19,6 +19,11 @@ dependencies = [
   "scipy",
   "pyyaml",
   "pillow",
+  "h5py",
+  "nibabel",
+  "certifi",
+  "pydicom",
+  "idc-index",
 ]
 
 [project.optional-dependencies]

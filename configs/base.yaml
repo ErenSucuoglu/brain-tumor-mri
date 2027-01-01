@@ -12,9 +12,32 @@ data:
 
 # Starting values, not final: revisited in E1/E2.
 train:
+  split_file: bdneuro_patient   # splits/<name>.csv
   batch_size: 32
   epochs: 30
+  patience: 7            # stop after this many epochs without a better validation macro-F1
+  warmup_epochs: 2
+  weight_decay: 0.05
+  grad_clip: 1.0
+  augment: full          # none | geometric | full (geometric + intensity)
+  optimizer: adamw       # adamw | sgd
+  # Learning rate by optimizer and mode. The baseline CNN always trains from scratch.
+  lr:
+    adamw: {finetune: 1.0e-4, linear: 1.0e-3, scratch: 3.0e-4}
+    sgd: {finetune: 1.0e-2, linear: 1.0e-1, scratch: 3.0e-2}
+  # Tuned rate per model for fine-tuning, e.g. {resnet50: 1.0e-3}. Filled in from the pilots and
+  # then used instead of the value above. E6 does not start without its two models.
+  lr_by_model: {}
+
+# E5. The learning rate comes from the pilot in btmri.e5; the value here is only the default.
+segment:
+  split_file: figshare         # split by patient
+  batch_size: 16
+  epochs: 50
+  patience: 10           # epochs without a better validation Dice
+  warmup_epochs: 2
+  weight_decay: 0.05
+  grad_clip: 1.0
+  augment: full
   optimizer: adamw
   lr: 1.0e-4
-  weight_decay: 0.05
-  warmup_epochs: 2
